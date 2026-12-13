@@ -30,7 +30,7 @@
 <body>
 
 <h1>Privacy Policy - EmberHome</h1>
-<p class="updated">Last Updated: November 6, 2026</p>
+<p class="updated">Last Updated: December 13, 2026</p>
 
 <p>This Privacy Policy describes how <strong>EmberHome</strong> (the "App"), a shared home and chores application for iOS published by TuranliApp, collects, uses, stores, and protects your information.</p>
 
@@ -65,10 +65,10 @@
 <table>
 <tr><th>Data</th><th>Why we store it</th></tr>
 <tr><td>Home name</td><td>To identify the home you share</td></tr>
-<tr><td>Members: display name, email address, role (owner, admin, or roommate), points, and the date each person joined</td><td>To show who lives in the home, who may invite others, and each person's progress. <strong>Other members of your home can see your email address.</strong></td></tr>
-<tr><td>Tasks: title, room, the member it is assigned to, due date, priority, how often it repeats, points, and whether and when it was completed</td><td>To run the shared chore list and the progress screens</td></tr>
+<tr><td>Members: display name, role (owner, admin, or roommate), points, and the date each person joined</td><td>To show who lives in the home, who may invite others, and each person's progress. Your email address is not shown to other members.</td></tr>
+<tr><td>Tasks and rooms: task title, room, the member it is assigned to, due date, priority, how often it repeats, points, and who completed it and when; the rooms of your home and how they are laid out</td><td>To run the shared chore list and the progress screens</td></tr>
 <tr><td>Shopping list: item name, quantity, category, and whether it has been bought</td><td>To run the shared shopping list</td></tr>
-<tr><td>Invite codes: the home they open, who created them, when they expire, and how many times they were used</td><td>To let someone you invite join your home</td></tr>
+<tr><td>Invite codes: the home they open, who created them, when they were created, and how many times they were used</td><td>To let someone you invite join your home</td></tr>
 </table>
 <p>Changes to a home are made only through our server functions, which run in Google Cloud's <code>europe-west1</code> region (Belgium) and check that the request comes from a member of that home.</p>
 
@@ -89,8 +89,8 @@
 </ul>
 
 <h2>3. SHARING A HOME WITH OTHER PEOPLE</h2>
-<p>A home is shared through an invite code, which owners and admins can create in the App. A code opens the home for seven days and for up to twelve people, and creating a new code cancels the previous one.</p>
-<p><strong>Please read this carefully.</strong> Anyone who obtains a valid invite code can join the home and will then see everything listed in Section 2.2, including the names and email addresses of the other members. Share codes only with the people you live with.</p>
+<p>A home is shared through an invite code, which owners and admins can create in the App. The home's current code keeps working until an owner or admin creates a new one, which cancels it, and a home holds at most twelve people. In versions after 1.1.1, when you copy a code, the App keeps it off your other Apple devices and clears it from the clipboard after ten minutes.</p>
+<p><strong>Please read this carefully.</strong> Anyone who obtains a valid invite code can join the home and will then see everything listed in Section 2.2, including the names of the other members. Share codes only with the people you live with, and create a new code if one reaches someone else.</p>
 <p>Access is enforced on our servers: only accounts listed as members of a home can read its data, and only through our server functions can it be changed.</p>
 
 <h2>4. EMBER PLUS SUBSCRIPTIONS</h2>
@@ -103,12 +103,14 @@
 <ul>
 <li>Onboarding: which step was viewed, which goal you picked, and when onboarding finished.</li>
 <li>Account: that an account was created, signed in (with the method used: Apple or email), signed out, or deleted.</li>
-<li>Home: that a home was created or joined, or a member's role was changed, with the role involved.</li>
-<li>Lists: that a task was created, with its room and priority, and that a shopping item was added. Task titles and item names are never sent.</li>
+<li>Home: that a home was created, joined or left, that a member was removed or their role was changed (with the role involved), which home type was chosen, that the room layout was saved, and that an invite was viewed, copied, pasted or shared.</li>
+<li>Lists: that a task was created, edited, deleted, completed or un-done, with its room, priority or how many times a day it repeats; that starter tasks were added; and that a shopping item was added, checked or unchecked. Task titles and item names are never sent.</li>
+<li>Wheels: that the penalty wheel was turned on or off or spun, and that the decision wheel was spun, with how many choices it had.</li>
+<li>Other: your answer to the notification permission prompt, and that the screen asking you to update the App was shown.</li>
 <li>Ember Plus: that the subscription screen was shown, where it was shown, which plan was started, whether a restore found an active subscription, and how the screen was left.</li>
 </ul>
 <p>Google Analytics for Firebase also records its standard automatic events, such as the first time the App is opened, sessions, and screen views, together with device model, iOS version, app version, language, and an approximate location at the country or city level derived from your IP address. It assigns its own app-instance identifier, which is reset if you delete and reinstall the App.</p>
-<p>Crash reports contain the technical state of the App when it crashed or hit an error (such as the stack trace, device model, iOS version, and app version) and an installation identifier created by Crashlytics.</p>
+<p>Crash reports contain the technical state of the App when it crashed or hit an error (such as the stack trace, device model, iOS version, and app version) and an installation identifier created by Crashlytics. For errors the App reports without crashing, versions after 1.1.1 send only the error's type and code, never the message or details that come with it, so your email address is not included. Version 1.1.1 and earlier may include those details, which for some sign-in errors contain your email address.</p>
 <p>We do not build advertising profiles, and we do not sell or share your data with data brokers.</p>
 
 <h2>6. THIRD-PARTY SERVICES</h2>
