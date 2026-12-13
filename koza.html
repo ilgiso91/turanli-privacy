@@ -30,7 +30,7 @@
 <body>
 
 <h1>Privacy Policy - Koza</h1>
-<p class="updated">Last Updated: November 6, 2026</p>
+<p class="updated">Last Updated: December 13, 2026</p>
 
 <p>This Privacy Policy describes how <strong>Koza</strong> (the "App"), a pregnancy tracking application for iOS published by TuranliApp, collects, uses, stores, and protects your information.</p>
 
@@ -82,7 +82,7 @@
 
 <h3>2.3 Information we do not collect</h3>
 <ul>
-<li>We do not collect your location. The App requests no location permission.</li>
+<li>The App does not access your location. It requests no location permission and never reads GPS or any other precise location. Google Analytics (Section 7) does, however, derive an approximate location, at country and city level, from the IP address of the connection. We see this only in aggregate statistics, such as how many people use the App in each country.</li>
 <li>We do not collect advertising identifiers. The App does not use the Advertising Identifier (IDFA) and does not include the Firebase component that would collect it.</li>
 <li>We collect limited usage analytics and crash diagnostics, described in full in Section 7. These never include your name, email address, pregnancy dates or week, any health value, or anything you type.</li>
 <li>We do not collect payment information. Where Koza offers optional subscriptions, the purchase is completed by Apple and your payment details are handled by Apple, never by us. Your subscription status and purchase history are processed by RevenueCat on our behalf, as described in Sections 8 and 12.</li>
@@ -121,7 +121,7 @@
 
 <div class="box">
 <p><strong>Please read this carefully.</strong> When someone joins your pregnancy using your invite code, they become a member of that pregnancy. Members can read <em>and</em> write the shared information listed in Section 2.1 - including your weight entries, blood pressure values recorded with them, kick history, appointments, and letters.</p>
-<p>Anyone who obtains your invite code can join. Share it only with people you intend to give this access to.</p>
+<p>Anyone who obtains your invite code can join while it is valid. Share it only with people you intend to give this access to. An invite code expires 7 days after it is generated. If you remove someone from your pregnancy, they cannot join it again, even with a new code, until you lift the block from the same screen.</p>
 </div>
 
 <p>Access is enforced on our servers: only accounts listed as members of a pregnancy can read or write its data. Information stored only on your device (Section 2.2) is never shared with family members.</p>
@@ -180,9 +180,12 @@
 <li>Which screen you are on, by a fixed internal screen name such as <code>paywall</code> or <code>onboarding_role</code>.</li>
 <li>Progress through the sign-up flow: which step, its number, whether you chose the mother or partner role, and whether the step was completed.</li>
 <li>The outcome of a sign-in or sign-up attempt, and which method was used (email, Apple, or Google).</li>
-<li>Subscription screen interactions: that the screen was opened, from where, which plan was highlighted, and whether a purchase or restore was started and how it ended. No payment details are involved.</li>
+<li>Subscription screen interactions: that the screen was opened, from where, which plan was highlighted, and whether a purchase or restore was started and how it ended. No payment details are involved. When the screen is opened or a purchase is started, two rough counts are attached: how many times the App has been opened since it was installed (counted up to 50), and how many days have passed since you first reached the main screen (counted up to 90).</li>
+<li>When a purchase or restore is blocked for security reasons, that this happened and whether it was a purchase or a restore.</li>
+<li>When the assistant's safety filter withholds a generated reply, that this happened and a fixed internal label for the reason. Neither your question nor the reply is included.</li>
 <li>Whether the review prompt was shown and what you did with it.</li>
 <li>Crash and error reports, with the screen name and a short internal label describing where the error occurred.</li>
+<li>An approximate location, at country and city level, which Google Analytics derives from the IP address of the connection. The App itself does not read your location.</li>
 </ul>
 
 <p><strong>How you are identified in this data:</strong> not by your account identifier. Before any identifier is sent, it is replaced with a one-way SHA-256 hash, which cannot be reversed to recover the original. Your role (mother or partner) and whether subscriptions are enabled in your build are recorded as properties. Firebase additionally assigns its own app-instance identifier, which is reset if you delete and reinstall the App.</p>
