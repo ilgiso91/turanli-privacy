@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Grab support</title>
+<meta name="description" content="Help with Pixel Grab: Magnet Puzzle on iPhone, iPhone Duo and iPad: how to play, lives, rewards, purchases, ads and privacy.">
+<meta name="theme-color" content="#F1EDF8">
+<link rel="icon" type="image/png" href="pixelgrab-support-assets/favicon.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #F1EDF8; --card: #FFFFFF; --ink: #433B63; --muted: #66577F; --line: #D9D0EA;
+  --lilac: #8B75C7; --button: #433B63; --on-button: #FFFFFF; --socket: #DDD5EC;
+  --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #231E36; --card: #302A48; --ink: #F1EDF8; --muted: #BFB4D8; --line: #453D63;
+          --lilac: #B7A5EA; --button: #E3DAF8; --on-button: #2B2442; --socket: #4A4169; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, summary, .btn, .name, .switch button { font-family: var(--round); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.6rem, 6.2vw, 4.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+a { color: inherit; text-underline-offset: .2em; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--button); color: var(--on-button); }
+.skip:focus { top: 1rem; z-index: 2; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.25rem; }
+.name { display: flex; align-items: center; gap: .7rem; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+.name img { width: 2.6rem; height: 2.6rem; border-radius: .62rem; }
+.top nav { display: flex; gap: 1.4rem; }
+.top nav a { padding-block: .6rem; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem 4rem; align-items: center; padding-block: 2.5rem 5rem; }
+.hero .lead { max-width: 31rem; margin-top: 1.4rem; color: var(--muted); font-size: 1.2rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .7rem 1.5rem; border-radius: 1.1rem; background: var(--button); color: var(--on-button); font-weight: 700; text-decoration: none; }
+.btn:hover { filter: brightness(1.12); }
+.soon { margin-top: 1.4rem; color: var(--muted); }
+
+/* A small working version of the game: pick a magnet, its colour flies into the picture. */
+.toy { --c: clamp(1.05rem, 4.6vw, 1.45rem); justify-self: center; text-align: center; }
+.board { position: relative; width: calc(var(--c) * 11); height: calc(var(--c) * 20.5); margin-inline: auto; }
+.socket, .px { position: absolute; left: 0; top: 0; width: var(--c); height: var(--c); transform: translate(calc(var(--x) * var(--c)), calc(var(--y) * var(--c))); }
+.socket::before { content: ""; position: absolute; inset: 38%; border-radius: 50%; background: var(--socket); }
+.px { padding: 1px; transition: transform .6s cubic-bezier(.3, .9, .3, 1); transition-delay: calc(var(--n) * 22ms); }
+.px::before { content: ""; display: block; height: 100%; border-radius: 22%; background: var(--k); box-shadow: inset 0 -.18em 0 rgb(40 20 70 / .2), inset 0 .1em 0 rgb(255 255 255 / .35); }
+.magnets { display: flex; justify-content: center; gap: .7rem; margin-top: 1.1rem; }
+.magnets button { width: 3.6rem; height: 3.6rem; padding: .65rem; border: 0; border-radius: 1.1rem; background: var(--card); color: var(--k); cursor: pointer; transition: transform .15s, opacity .2s; }
+.magnets button:active { transform: scale(.93); }
+.magnets button:disabled { opacity: .35; cursor: default; }
+.magnets svg { display: block; width: 100%; height: 100%; }
+.toy p { min-height: 3.2rem; margin-top: .8rem; color: var(--muted); }
+.toy p button { padding: .5rem; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+
+.shots { padding-block: 1rem 5rem; }
+.shots-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.switch { display: flex; padding: .3rem; border-radius: 1.1rem; background: var(--card); }
+.switch button { min-height: 2.75rem; padding: .4rem 1.1rem; border: 0; border-radius: .85rem; background: none; color: var(--muted); font-size: 1rem; font-weight: 700; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--button); color: var(--on-button); }
+.strip { display: flex; gap: 1rem; margin-top: 1.8rem; padding: 0 max(1.25rem, (100vw - 70rem) / 2) .8rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(1.25rem, (100vw - 70rem) / 2); list-style: none; }
+.strip li { flex: none; scroll-snap-align: start; }
+.strip img { height: min(36rem, 128vw); width: auto; border-radius: 1.5rem; }
+.strip[hidden] { display: none; }
+
+.play { padding-block: 4.5rem; background: var(--card); }
+.play ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin: 2rem 0 0; padding-left: 1.3rem; }
+.play li::marker { font: 800 1.2rem var(--round); color: var(--lilac); }
+.play li p { margin-top: .4rem; color: var(--muted); }
+
+.help { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem 4rem; padding-block: 5rem; }
+.help > div:first-child p { margin-top: .9rem; color: var(--muted); }
+.group + .group { margin-top: 2.8rem; }
+.group h3 { margin-bottom: .5rem; color: var(--muted); }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; font-size: 1.12rem; font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border: solid var(--lilac); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s; }
+details[open] summary::after { transform: rotate(225deg); }
+details p { max-width: 40rem; padding-bottom: .9rem; color: var(--muted); }
+details a { color: var(--ink); }
+
+.contact { padding: clamp(1.8rem, 5vw, 3.5rem); border-radius: 2rem; background: #433B63; color: #F1EDF8; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem 4rem; }
+.contact p { margin-top: .8rem; color: #D5CBEA; }
+.contact .btn { margin-top: 1.6rem; background: #F1EDF8; color: #433B63; overflow-wrap: anywhere; }
+.contact ul { margin: .6rem 0 0; padding-left: 1.2rem; color: #D5CBEA; }
+.contact li + li { margin-top: .35rem; }
+
+footer { padding-block: 3rem 4rem; color: var(--muted); }
+footer ul { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+footer li a { display: inline-block; padding-block: .5rem; color: var(--ink); }
+footer p { font-size: .95rem; max-width: 44rem; }
+
+@media (max-width: 54rem) {
+  .hero, .help, .contact, .play ol { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 1.5rem 3.5rem; }
+  .play, .help { padding-block: 3.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#help">Skip to help</a>
+<header class="wrap top">
+  <a class="name" href="#top" id="top"><img src="pixelgrab-support-assets/icon.webp" alt="" width="192" height="192">Pixel Grab</a>
+  <nav aria-label="Page"><a href="#screens">Screenshots</a><a href="#help">Help</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Pull the pixels, finish the picture</h1>
+    <p class="lead">Pixel Grab is a magnet puzzle. Send coloured magnets around the belt, clear the pile from the outside in, and watch a pixel picture come together.</p>
+    <div class="actions">
+      <a class="btn" href="#help">Get help</a>
+      <a href="mailto:TuranliApp@gmail.com?subject=Pixel%20Grab%20support">Email support</a>
+    </div>
+    <p class="soon">Coming soon to iPhone, iPhone Duo and iPad.</p>
+  </div>
+  <div class="toy" id="toy" hidden>
+    <div class="board" role="img" aria-label="A pile of coloured pixels below an empty picture frame"></div>
+    <div class="magnets" role="group" aria-label="Magnets"></div>
+    <p aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="shots" id="screens" aria-labelledby="shots-title">
+  <div class="wrap shots-head">
+    <h2 id="shots-title">See the game</h2>
+    <div class="switch" role="group" aria-label="Device" hidden>
+      <button type="button" aria-pressed="true" data-show="iphone">iPhone</button>
+      <button type="button" aria-pressed="false" data-show="duo">iPhone Duo</button>
+    </div>
+  </div>
+  <ul class="strip" id="iphone" tabindex="0" aria-label="iPhone screenshots">
+    <li><img src="pixelgrab-support-assets/iphone-01_gameplay.webp" width="720" height="1564" alt="Pull the pixels: a level in play on iPhone, with magnets waiting below the pile"></li>
+    <li><img src="pixelgrab-support-assets/iphone-02_win.webp" width="720" height="1564" alt="Finish the picture: a completed level with three stars"></li>
+    <li><img src="pixelgrab-support-assets/iphone-03_plan.webp" width="720" height="1564" alt="Plan every move: a large pile with five queues of magnets" loading="lazy"></li>
+    <li><img src="pixelgrab-support-assets/iphone-04_collection.webp" width="720" height="1564" alt="Build your collection: finished pictures such as a heart, a key and a sun" loading="lazy"></li>
+    <li><img src="pixelgrab-support-assets/iphone-05_levels.webp" width="720" height="1564" alt="Hundreds of levels: the level list with stars" loading="lazy"></li>
+  </ul>
+  <ul class="strip" id="duo" tabindex="0" aria-label="iPhone Duo screenshots">
+    <li><img src="pixelgrab-support-assets/duo-01_gameplay.webp" width="860" height="1223" alt="A level in play on a half-folded iPhone Duo" loading="lazy"></li>
+    <li><img src="pixelgrab-support-assets/duo-02_win.webp" width="860" height="1223" alt="A completed picture on iPhone Duo" loading="lazy"></li>
+    <li><img src="pixelgrab-support-assets/duo-03_plan.webp" width="860" height="1223" alt="A large level on the open iPhone Duo screen" loading="lazy"></li>
+    <li><img src="pixelgrab-support-assets/duo-04_collection.webp" width="860" height="1223" alt="The picture collection on a folded iPhone Duo standing on a table" loading="lazy"></li>
+    <li><img src="pixelgrab-support-assets/duo-05_levels.webp" width="860" height="1223" alt="The level list on iPhone Duo" loading="lazy"></li>
+  </ul>
+</section>
+
+<section class="play" aria-labelledby="play-title">
+  <div class="wrap">
+    <h2 id="play-title">How to play</h2>
+    <ol>
+      <li><h3>Send a magnet</h3><p>Tap a queue. Its front magnet rides the belt around the pile.</p></li>
+      <li><h3>Pull its colour</h3><p>On every edge it passes, the magnet takes the outermost piece if the colours match.</p></li>
+      <li><h3>Keep the rack clear</h3><p>A magnet with charge left lands on the rack. Tap it to send it again. If the rack overflows, the level is lost.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap help" id="help" aria-labelledby="help-title">
+  <div>
+    <h2 id="help-title">Help</h2>
+    <p>Can't find your answer? <a href="#contact">Write to us</a>.</p>
+  </div>
+  <div>
+    <div class="group">
+      <h3>Playing</h3>
+      <details><summary>I keep filling the rack. What can I do?</summary><p>Start with the colours along the edges. A magnet whose colour is buried comes back to the rack with charge left. If you are stuck, use a booster: Undo takes back a move, Hint finds the best magnet to send, Slot adds a rack slot, and Rainbow pulls every colour except stones.</p></details>
+      <details><summary>How do lives work?</summary><p>You have up to five lives. When you lose a level, retrying or leaving it uses one. A life comes back every 30 minutes, or you can refill them all with coins.</p></details>
+      <details><summary>Some colours look alike to me</summary><p>Turn on Colour-blind patterns in Settings. It adds a shape to every colour.</p></details>
+    </div>
+    <div class="group">
+      <h3>Rewards</h3>
+      <details><summary>I missed a day. Did I lose my daily rewards?</summary><p>No. The 30-day calendar carries on where you left off, with bigger rewards on days 7, 14, 21 and 30. You can collect one reward a day.</p></details>
+      <details><summary>What is the picture of the day?</summary><p>One new puzzle every day, open once you have finished 10 levels. Every seven pictures fill an album, and a full album pays a big reward. Missed days don't matter.</p></details>
+      <details><summary>How do I open a star chest?</summary><p>Every 15 stars open a chest. Stars come from levels and from pictures of the day.</p></details>
+    </div>
+    <div class="group">
+      <h3>Purchases and ads</h3>
+      <details><summary>My purchase didn't arrive</summary><p>Check your connection and open the game again. For Remove ads, go to Settings, then Purchases, and tap Restore purchases. If something is still missing, email us your Apple receipt and we will put it right.</p></details>
+      <details><summary>What does Restore purchases bring back?</summary><p>Remove ads, including the ad removal in the No ads bundle, on the same Apple Account. Coins, boosters and unlimited-lives time are added once and come back only with a device backup.</p></details>
+      <details><summary>I bought Remove ads. Why do I still see videos?</summary><p>Remove ads turns off the ads between levels. Videos you choose to watch for a reward stay available.</p></details>
+      <details><summary>How do I get a refund?</summary><p>Apple handles payments and refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details>
+    </div>
+    <div class="group">
+      <h3>Progress and privacy</h3>
+      <details><summary>Can I move my progress to a new device?</summary><p>Yes, with a device backup. Your progress is saved on your device and is part of your iCloud or computer backup, so it returns when you set up the new device from that backup. If you delete the game without a backup, it cannot be recovered.</p></details>
+      <details><summary>How do I delete my data?</summary><p>Deleting the game removes everything stored on your device. To have purchase records deleted too, email us and tell us roughly when you bought what. The <a href="pixelgrab.html">privacy policy</a> lists what is kept and for how long.</p></details>
+      <details><summary>How do I change my ad and privacy choices?</summary><p>Go to Settings, then Purchases, then Privacy choices. The option appears in regions where the consent form applies. You can change tracking in your device's own settings, under Privacy &amp; Security.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap contact" id="contact" aria-labelledby="contact-title">
+  <div>
+    <h2 id="contact-title">Write to us</h2>
+    <p>Tell us what happened and we will help.</p>
+    <a class="btn" href="mailto:TuranliApp@gmail.com?subject=Pixel%20Grab%20support&amp;body=What%20happened%3A%0A%0ALevel%3A%0ADevice%20and%20iOS%20version%3A%0A">TuranliApp@gmail.com</a>
+  </div>
+  <div>
+    <h3>Helpful to include</h3>
+    <ul>
+      <li>The level number and what you saw</li>
+      <li>Your device and iOS version</li>
+      <li>A screenshot, if you have one</li>
+      <li>For purchases, your Apple receipt, never your card details</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <ul>
+    <li><a href="pixelgrab.html">Privacy policy</a></li>
+    <li><a href="https://ilgiso91.github.io/turanli-terms/pixelgrab.html">Terms of use</a></li>
+  </ul>
+  <p>Pixel Grab: Magnet Puzzle is made by TuranliApp in Austria. The game is free to play, with ads and optional purchases. iPhone and iPad are trademarks of Apple Inc.</p>
+</footer>
+
+<script>
+(() => {
+  const strips = ['iphone', 'duo'].map(id => document.getElementById(id));
+  const sw = document.querySelector('.switch');
+  sw.hidden = false; strips[1].hidden = true;
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    strips.forEach(s => { s.hidden = s.id !== b.dataset.show; });
+  });
+
+  // Our own flower from the game's first levels.
+  const art = ['....PPP....', '...PPPPP...', '.PPPPYPPPP.', 'PPPPYYYPPPP', '.PPPPYPPPP.', '...PPPPP...',
+               '....PPP....', '.....G.....', '..LL.G.....', '...LLG.LL..', '.....GLL...', '.....G.....'];
+  const colours = { P: ['#E26DB6', 'pink'], G: ['#3FA34D', 'green'], L: ['#9BD770', 'light green'], Y: ['#F7C948', 'yellow'] };
+  const toy = document.getElementById('toy'), board = toy.querySelector('.board'),
+        magnets = toy.querySelector('.magnets'), note = toy.querySelector('p');
+  const make = (cls, x, y) => { const d = document.createElement('div'); d.className = cls; move(d, x, y); board.append(d); return d; };
+  const move = (d, x, y) => { d.style.setProperty('--x', x); d.style.setProperty('--y', y); };
+
+  const cells = [];
+  art.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') cells.push({ c, x, y }); }));
+  cells.forEach(p => make('socket', p.x, p.y));
+  // The pile: rows of 11, centred, in a fixed shuffled order.
+  let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const order = cells.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  cells.forEach((p, i) => {
+    const row = Math.floor(order[i] / 11), inRow = Math.min(11, cells.length - row * 11);
+    p.px = order[i] % 11 + (11 - inRow) / 2; p.py = 13.5 + row;
+    p.el = make('px', p.px, p.py); p.el.style.setProperty('--k', colours[p.c][0]);
+  });
+
+  const start = 'Try it: tap a magnet to pull its colour.';
+  let left;
+  const reset = () => {
+    cells.forEach(p => { p.el.style.setProperty('--n', 0); move(p.el, p.px, p.py); });
+    magnets.querySelectorAll('button').forEach(b => { b.disabled = false; });
+    left = Object.keys(colours).length; note.textContent = start;
+  };
+  for (const [c, [hex, name]] of Object.entries(colours)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.setProperty('--k', hex); b.setAttribute('aria-label', `Send the ${name} magnet`);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="6" aria-hidden="true"><path d="M6 6v6a6 6 0 0 0 12 0V6" stroke="currentColor"/><path d="M6 2v4M18 2v4" stroke="#A79FBB"/></svg>';
+    b.addEventListener('click', () => {
+      b.disabled = true;
+      cells.filter(p => p.c === c).forEach((p, i) => { p.el.style.setProperty('--n', i); move(p.el, p.x, p.y); });
+      if (--left) return;
+      note.textContent = 'Picture complete! ';
+      const again = document.createElement('button');
+      again.type = 'button'; again.textContent = 'Play again';
+      again.addEventListener('click', () => { reset(); magnets.querySelector('button').focus(); });
+      note.append(again);
+    });
+    magnets.append(b);
+  }
+  reset(); toy.hidden = false;
+})();
+</script>
+</body>
+</html>
