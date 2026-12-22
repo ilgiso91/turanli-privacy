@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Grab support</title>
 <meta name="description" content="Help with Pixel Grab: Magnet Puzzle on iPhone, iPhone Duo and iPad: how to play, lives, rewards, purchases, ads and privacy.">
-<meta name="theme-color" content="#F1EDF8">
+<meta name="theme-color" content="#6A4FC4">
 <link rel="icon" type="image/png" href="pixelgrab-support-assets/favicon.png">
 <style>
 :root {
   color-scheme: light dark;
   --paper: #F1EDF8; --card: #FFFFFF; --ink: #433B63; --muted: #66577F; --line: #D9D0EA;
-  --lilac: #8B75C7; --button: #433B63; --on-button: #FFFFFF; --socket: #DDD5EC;
+  --lilac: #8B75C7; --button: #433B63; --on-button: #FFFFFF; --field: #6A4FC4;
   --round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --paper: #231E36; --card: #302A48; --ink: #F1EDF8; --muted: #BFB4D8; --line: #453D63;
-          --lilac: #B7A5EA; --button: #E3DAF8; --on-button: #2B2442; --socket: #4A4169; }
+          --lilac: #B7A5EA; --button: #E3DAF8; --on-button: #2B2442; --field: #5B43AE; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, summary, .btn, .name, .switch button { font-family: var(--round); }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: clamp(2.6rem, 6.2vw, 4.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.1vw, 4.05rem); line-height: 1.02; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
 h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; }
 h3 { font-size: 1.2rem; font-weight: 700; }
 a { color: inherit; text-underline-offset: .2em; }
@@ -32,44 +32,53 @@ img { display: block; }
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--button); color: var(--on-button); }
 .skip:focus { top: 1rem; z-index: 2; }
 
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.25rem; }
+.hero-field { background: var(--field); color: #FFFFFF; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.1rem; }
 .name { display: flex; align-items: center; gap: .7rem; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
 .name img { width: 2.6rem; height: 2.6rem; border-radius: .62rem; }
 .top nav { display: flex; gap: 1.4rem; }
 .top nav a { padding-block: .6rem; text-decoration: none; }
 .top nav a:hover { text-decoration: underline; }
+.hero-field :focus-visible, .contact :focus-visible { outline-color: #F7C948; }
 
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem 4rem; align-items: center; padding-block: 2.5rem 5rem; }
-.hero .lead { max-width: 31rem; margin-top: 1.4rem; color: var(--muted); font-size: 1.2rem; line-height: 1.5; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
-.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .7rem 1.5rem; border-radius: 1.1rem; background: var(--button); color: var(--on-button); font-weight: 700; text-decoration: none; }
-.btn:hover { filter: brightness(1.12); }
-.soon { margin-top: 1.4rem; color: var(--muted); }
+.hero { display: grid; grid-template-columns: 1fr 1.08fr; gap: 2.5rem 4rem; align-items: center; padding-block: 2rem 4.5rem; }
+.hero .lead { max-width: 29rem; margin-top: 1.3rem; font-size: 1.2rem; line-height: 1.5; color: #EFEAFF; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.9rem; }
+.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .7rem 1.5rem; border-radius: 1.1rem; background: #F7C948; color: #2B2442; font-weight: 700; text-decoration: none; }
+.btn:hover { background: #FFD968; }
+.soon { margin-top: 1.4rem; color: #EFEAFF; }
 
-/* A small working version of the game: pick a magnet, its colour flies into the picture. */
-.toy { --c: clamp(1.05rem, 4.6vw, 1.45rem); justify-self: center; text-align: center; }
-.board { position: relative; width: calc(var(--c) * 11); height: calc(var(--c) * 20.5); margin-inline: auto; }
-.socket, .px { position: absolute; left: 0; top: 0; width: var(--c); height: var(--c); transform: translate(calc(var(--x) * var(--c)), calc(var(--y) * var(--c))); }
-.socket::before { content: ""; position: absolute; inset: 38%; border-radius: 50%; background: var(--socket); }
-.px { padding: 1px; transition: transform .6s cubic-bezier(.3, .9, .3, 1); transition-delay: calc(var(--n) * 22ms); }
-.px::before { content: ""; display: block; height: 100%; border-radius: 22%; background: var(--k); box-shadow: inset 0 -.18em 0 rgb(40 20 70 / .2), inset 0 .1em 0 rgb(255 255 255 / .35); }
-.magnets { display: flex; justify-content: center; gap: .7rem; margin-top: 1.1rem; }
-.magnets button { width: 3.6rem; height: 3.6rem; padding: .65rem; border: 0; border-radius: 1.1rem; background: var(--card); color: var(--k); cursor: pointer; transition: transform .15s, opacity .2s; }
+/* A working piece of the game: pick a magnet and its colour flies into the picture. */
+.toy { padding: clamp(.8rem, 2.2vw, 1.4rem); border-radius: 2rem; background: #2B2442; }
+.toy canvas { display: block; width: 100%; height: auto; }
+.magnets { display: flex; justify-content: center; gap: .7rem; margin-top: .9rem; }
+.magnets button { width: 4rem; height: 4rem; padding: .7rem; border: 0; border-radius: 1.1rem; background: #4A4169; color: var(--k); cursor: pointer; transition: transform .15s, opacity .2s; }
+.magnets button:hover { background: #5A507E; }
 .magnets button:active { transform: scale(.93); }
-.magnets button:disabled { opacity: .35; cursor: default; }
+.magnets button:disabled { opacity: .3; cursor: default; }
 .magnets svg { display: block; width: 100%; height: 100%; }
-.toy p { min-height: 3.2rem; margin-top: .8rem; color: var(--muted); }
-.toy p button { padding: .5rem; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.toy p { min-height: 2.75rem; display: flex; justify-content: center; align-items: center; margin-top: .4rem; color: #D5CBEA; }
+.toy p button { min-height: 2.75rem; padding: 0 .5rem; border: 0; background: none; color: #FFFFFF; font: inherit; text-decoration: underline; cursor: pointer; }
 
-.shots { padding-block: 1rem 5rem; }
+.shots { padding-block: 4.5rem; }
 .shots-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.controls { display: flex; align-items: center; gap: .7rem; }
+.controls[hidden] { display: none; }
 .switch { display: flex; padding: .3rem; border-radius: 1.1rem; background: var(--card); }
 .switch button { min-height: 2.75rem; padding: .4rem 1.1rem; border: 0; border-radius: .85rem; background: none; color: var(--muted); font-size: 1rem; font-weight: 700; cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--button); color: var(--on-button); }
-.strip { display: flex; gap: 1rem; margin-top: 1.8rem; padding: 0 max(1.25rem, (100vw - 70rem) / 2) .8rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(1.25rem, (100vw - 70rem) / 2); list-style: none; }
-.strip li { flex: none; scroll-snap-align: start; }
-.strip img { height: min(36rem, 128vw); width: auto; border-radius: 1.5rem; }
+.step { width: 3.35rem; height: 3.35rem; border: 0; border-radius: 1.1rem; background: var(--card); color: var(--ink); cursor: pointer; }
+.step::before { content: ""; display: block; width: .65rem; height: .65rem; margin: auto; border: solid; border-width: 0 0 3px 3px; transform: translateX(2px) rotate(45deg); }
+.step.next::before { transform: translateX(-2px) rotate(225deg); }
+.strip { --edge: max(1.25rem, (100vw - 70rem) / 2); display: flex; gap: 1.1rem; margin: 1.8rem 0 0; padding: 0 var(--edge) .8rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); list-style: none; }
 .strip[hidden] { display: none; }
+.shot { flex: none; position: relative; width: 18rem; height: 34rem; border-radius: 1.8rem; overflow: hidden; background: var(--bg); color: #2B2442; scroll-snap-align: start; }
+.shot h3 { position: absolute; inset: 1.5rem 1.4rem auto; font-size: 1.75rem; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+.phone { position: absolute; left: 50%; bottom: 1.4rem; width: auto; height: 26.6rem; transform: translateX(-50%); }
+#duo .shot { width: 24rem; }
+#duo .shot h3 { font-size: 2rem; }
+.fold { position: absolute; left: 50%; bottom: 1.6rem; width: auto; height: 25.5rem; transform: translateX(-50%); }
+.fold.wide { width: 22rem; height: auto; bottom: 5rem; }
 
 .play { padding-block: 4.5rem; background: var(--card); }
 .play ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin: 2rem 0 0; padding-left: 1.3rem; }
@@ -89,10 +98,10 @@ details[open] summary::after { transform: rotate(225deg); }
 details p { max-width: 40rem; padding-bottom: .9rem; color: var(--muted); }
 details a { color: var(--ink); }
 
-.contact { padding: clamp(1.8rem, 5vw, 3.5rem); border-radius: 2rem; background: #433B63; color: #F1EDF8; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem 4rem; }
-.contact p { margin-top: .8rem; color: #D5CBEA; }
-.contact .btn { margin-top: 1.6rem; background: #F1EDF8; color: #433B63; overflow-wrap: anywhere; }
-.contact ul { margin: .6rem 0 0; padding-left: 1.2rem; color: #D5CBEA; }
+.contact { padding: clamp(1.8rem, 5vw, 3.5rem); border-radius: 2rem; background: var(--field); color: #FFFFFF; display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem 4rem; }
+.contact p { margin-top: .8rem; color: #EFEAFF; }
+.contact .btn { margin-top: 1.6rem; overflow-wrap: anywhere; }
+.contact ul { margin: .6rem 0 0; padding-left: 1.2rem; color: #EFEAFF; }
 .contact li + li { margin-top: .35rem; }
 
 footer { padding-block: 3rem 4rem; color: var(--muted); }
@@ -102,20 +111,28 @@ footer p { font-size: .95rem; max-width: 44rem; }
 
 @media (max-width: 54rem) {
   .hero, .help, .contact, .play ol { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-block: 1.5rem 3.5rem; }
-  .play, .help { padding-block: 3.5rem; }
+  .hero { padding-block: 1rem 3rem; }
+  .toy { width: 100%; max-width: 34rem; }
+  .shots, .play, .help { padding-block: 3.5rem; }
+}
+@media (max-width: 30rem) {
+  .step { display: none; }
+  #duo .shot { width: 20rem; height: 29rem; }
+  .fold { height: 21.5rem; }
+  .fold.wide { width: 18.5rem; }
+  .magnets button { width: 3.6rem; height: 3.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#help">Skip to help</a>
+<div class="hero-field">
 <header class="wrap top">
   <a class="name" href="#top" id="top"><img src="pixelgrab-support-assets/icon.webp" alt="" width="192" height="192">Pixel Grab</a>
   <nav aria-label="Page"><a href="#screens">Screenshots</a><a href="#help">Help</a><a href="#contact">Contact</a></nav>
 </header>
 
-<main>
 <section class="wrap hero">
   <div>
     <h1>Pull the pixels, finish the picture</h1>
@@ -127,33 +144,40 @@ footer p { font-size: .95rem; max-width: 44rem; }
     <p class="soon">Coming soon to iPhone, iPhone Duo and iPad.</p>
   </div>
   <div class="toy" id="toy" hidden>
-    <div class="board" role="img" aria-label="A pile of coloured pixels below an empty picture frame"></div>
+    <canvas role="img" aria-label="A pixel picture of a candy shop, with loose pixels waiting below it"></canvas>
     <div class="magnets" role="group" aria-label="Magnets"></div>
     <p aria-live="polite"></p>
   </div>
 </section>
+</div>
 
+<main>
 <section class="shots" id="screens" aria-labelledby="shots-title">
   <div class="wrap shots-head">
     <h2 id="shots-title">See the game</h2>
-    <div class="switch" role="group" aria-label="Device" hidden>
-      <button type="button" aria-pressed="true" data-show="iphone">iPhone</button>
-      <button type="button" aria-pressed="false" data-show="duo">iPhone Duo</button>
+    <div class="controls" hidden>
+      <div class="switch" role="group" aria-label="Device">
+        <button type="button" aria-pressed="true" data-show="iphone">iPhone</button>
+        <button type="button" aria-pressed="false" data-show="duo">iPhone Duo</button>
+      </div>
+      <button type="button" class="step" data-step="-1" aria-label="Previous screenshots"></button>
+      <button type="button" class="step next" data-step="1" aria-label="Next screenshots"></button>
     </div>
   </div>
   <ul class="strip" id="iphone" tabindex="0" aria-label="iPhone screenshots">
-    <li><img src="pixelgrab-support-assets/iphone-01_gameplay.webp" width="720" height="1564" alt="Pull the pixels: a level in play on iPhone, with magnets waiting below the pile"></li>
-    <li><img src="pixelgrab-support-assets/iphone-02_win.webp" width="720" height="1564" alt="Finish the picture: a completed level with three stars"></li>
-    <li><img src="pixelgrab-support-assets/iphone-03_plan.webp" width="720" height="1564" alt="Plan every move: a large pile with five queues of magnets" loading="lazy"></li>
-    <li><img src="pixelgrab-support-assets/iphone-04_collection.webp" width="720" height="1564" alt="Build your collection: finished pictures such as a heart, a key and a sun" loading="lazy"></li>
-    <li><img src="pixelgrab-support-assets/iphone-05_levels.webp" width="720" height="1564" alt="Hundreds of levels: the level list with stars" loading="lazy"></li>
+    <li class="shot" style="--bg: #F7C948"><h3>Pull the pixels</h3><img class="phone" src="pixelgrab-support-assets/phone-play.webp" width="660" height="1240" alt="A level in play: a colourful pile, the belt around it and magnets below"></li>
+    <li class="shot" style="--bg: #6FD9C2"><h3>Finish the picture</h3><img class="phone" src="pixelgrab-support-assets/phone-win.webp" width="660" height="1240" alt="A finished noodle bowl picture with three stars"></li>
+    <li class="shot" style="--bg: #8BBDF7"><h3>Build your collection</h3><img class="phone" src="pixelgrab-support-assets/phone-collection.webp" width="660" height="1240" alt="Finished pictures: heart, key, sun, balloon, pear and anchor"></li>
+    <li class="shot" style="--bg: #B9A3F5"><h3>A gift every day</h3><img class="phone" src="pixelgrab-support-assets/phone-daily.webp" width="660" height="1240" alt="The 30-day reward calendar with day 10 ready to collect" loading="lazy"></li>
+    <li class="shot" style="--bg: #F59ACB"><h3>Plan every move</h3><img class="phone" src="pixelgrab-support-assets/phone-plan.webp" width="660" height="1240" alt="A large level with five queues of magnets" loading="lazy"></li>
+    <li class="shot" style="--bg: #FFA873"><h3>Hundreds of levels</h3><img class="phone" src="pixelgrab-support-assets/phone-levels.webp" width="660" height="1240" alt="The level list with stars under each picture" loading="lazy"></li>
   </ul>
   <ul class="strip" id="duo" tabindex="0" aria-label="iPhone Duo screenshots">
-    <li><img src="pixelgrab-support-assets/duo-01_gameplay.webp" width="860" height="1223" alt="A level in play on a half-folded iPhone Duo" loading="lazy"></li>
-    <li><img src="pixelgrab-support-assets/duo-02_win.webp" width="860" height="1223" alt="A completed picture on iPhone Duo" loading="lazy"></li>
-    <li><img src="pixelgrab-support-assets/duo-03_plan.webp" width="860" height="1223" alt="A large level on the open iPhone Duo screen" loading="lazy"></li>
-    <li><img src="pixelgrab-support-assets/duo-04_collection.webp" width="860" height="1223" alt="The picture collection on a folded iPhone Duo standing on a table" loading="lazy"></li>
-    <li><img src="pixelgrab-support-assets/duo-05_levels.webp" width="860" height="1223" alt="The level list on iPhone Duo" loading="lazy"></li>
+    <li class="shot" style="--bg: #6FD9C2"><h3>Pull the pixels</h3><img class="fold" src="pixelgrab-support-assets/fold-play.webp" width="752" height="985" alt="A level in play on a half-folded iPhone Duo" loading="lazy"></li>
+    <li class="shot" style="--bg: #F7C948"><h3>Finish the picture</h3><img class="fold" src="pixelgrab-support-assets/fold-win.webp" width="717" height="979" alt="A completed picture on iPhone Duo" loading="lazy"></li>
+    <li class="shot" style="--bg: #FFA873"><h3>Plan every move</h3><img class="fold" src="pixelgrab-support-assets/fold-plan.webp" width="701" height="994" alt="A large level on the open iPhone Duo screen" loading="lazy"></li>
+    <li class="shot" style="--bg: #F59ACB"><h3>Build your collection</h3><img class="fold wide" src="pixelgrab-support-assets/fold-collection.webp" width="938" height="701" alt="The picture collection on a folded iPhone Duo standing on a table" loading="lazy"></li>
+    <li class="shot" style="--bg: #8BBDF7"><h3>Hundreds of levels</h3><img class="fold" src="pixelgrab-support-assets/fold-levels.webp" width="728" height="984" alt="The level list on iPhone Duo" loading="lazy"></li>
   </ul>
 </section>
 
@@ -231,60 +255,100 @@ footer p { font-size: .95rem; max-width: 44rem; }
 <script>
 (() => {
   const strips = ['iphone', 'duo'].map(id => document.getElementById(id));
-  const sw = document.querySelector('.switch');
-  sw.hidden = false; strips[1].hidden = true;
-  sw.addEventListener('click', e => {
+  const controls = document.querySelector('.controls');
+  controls.hidden = false; strips[1].hidden = true;
+  controls.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    sw.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    strips.forEach(s => { s.hidden = s.id !== b.dataset.show; });
+    if (b.dataset.show) {
+      controls.querySelectorAll('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      strips.forEach(s => { s.hidden = s.id !== b.dataset.show; });
+    } else {
+      const s = strips.find(x => !x.hidden), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      s.scrollBy({ left: b.dataset.step * s.clientWidth * .6, behavior: calm ? 'auto' : 'smooth' });
+    }
   });
 
-  // Our own flower from the game's first levels.
-  const art = ['....PPP....', '...PPPPP...', '.PPPPYPPPP.', 'PPPPYYYPPPP', '.PPPPYPPPP.', '...PPPPP...',
-               '....PPP....', '.....G.....', '..LL.G.....', '...LLG.LL..', '.....GLL...', '.....G.....'];
-  const colours = { P: ['#E26DB6', 'pink'], G: ['#3FA34D', 'green'], L: ['#9BD770', 'light green'], Y: ['#F7C948', 'yellow'] };
-  const toy = document.getElementById('toy'), board = toy.querySelector('.board'),
+  // Our own candy shop picture from the game.
+  const art = ["WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW", "WYYWWWWWWWWWWDDDDDWWWWWWWWWWWWW", "MYYYMWWWWWWDDDDDDDDDWWWWWWWWWWW", "MMMYMMWWWWDDDWWWWWDDDWWWWWWWWWW", "YMYYMMWWWWDDWWWWWWWDDWWWWWWWMMW", "MYYYYYYDDDDDDWWWWWDDDDDDWWWWMMW", "YYYYYYYDDDDDDDDDDDDDDDDDDWWWMWW", "YYMMYYYYLLLYYYLLLYYYLLLYYYWWWWW", "YYMMYYYYLLLYYYLLLYYYLLLYYYYWWWW", "YYYYYYYLLLLYYYLLLYYYLLLLYYYWWWW", "WNWWYYYDLLDYYDLLLDYYDLLDYYYWWWM", "WNWWDDDDDDDDDDDDDDDDDMMDDDDWWWM", "NNWWDDMMYMMMDDWWWDDMMMMMMDDWWWW", "NNLLDMMYYYMMDWWWWWDMMMMMMMDLLWM", "NNLLDWYYYYYWDWWWWWDWWWMMMMDLLMM", "LLLLDMMMMMYWDWWWWWDWWWWMWWDLLMW", "LLLLDMMMMMMMDWWWWWDYYYMMMWDLLLW", "LLLDDNNNNNNNDWWWWWDNNNNNNNDDLLL", "NNNDDDDDDDDDDWWWWWDDDDDDDDDDNNN", "LLLNNNNDDDDDDWYYYYDDDDDDDDDNNNL", "LLLLLNNNNNNNNYYYYYYNNNNNNNNNLLL", "LLLLLLNNNNYYYYYYYYNNNNNNNLLLLLL", "LLLLLLLLNYYYYYYYYNNNNNNLLLLLLLL", "LLLLLLLLYYYYYYYYYNNNNNLLLLLLLLL"];
+  const palette = {"D": "#2B4677", "L": "#9CD67E", "M": "#3B66A8", "N": "#8B5A3C", "W": "#F7F5F0", "Y": "#F2C94C"};
+  const loose = { L: 'light green', M: 'blue', N: 'brown' };
+  const toy = document.getElementById('toy'), canvas = toy.querySelector('canvas'), g = canvas.getContext('2d'),
         magnets = toy.querySelector('.magnets'), note = toy.querySelector('p');
-  const make = (cls, x, y) => { const d = document.createElement('div'); d.className = cls; move(d, x, y); board.append(d); return d; };
-  const move = (d, x, y) => { d.style.setProperty('--x', x); d.style.setProperty('--y', y); };
-
-  const cells = [];
-  art.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') cells.push({ c, x, y }); }));
-  cells.forEach(p => make('socket', p.x, p.y));
-  // The pile: rows of 11, centred, in a fixed shuffled order.
-  let seed = 7; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const order = cells.map((_, i) => i);
-  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  cells.forEach((p, i) => {
-    const row = Math.floor(order[i] / 11), inRow = Math.min(11, cells.length - row * 11);
-    p.px = order[i] % 11 + (11 - inRow) / 2; p.py = 13.5 + row;
-    p.el = make('px', p.px, p.py); p.el.style.setProperty('--k', colours[p.c][0]);
+  const cols = art[0].length, rows = art.length, gap = 1.2, cells = [], pile = [];
+  art.forEach((row, y) => [...row].forEach((c, x) => {
+    const p = { c, x, y, fromX: x, fromY: y, t: 1 };
+    cells.push(p); if (c in loose) pile.push(p);
+  }));
+  // Loose pixels wait in a shuffled pile; the order is the same on every visit.
+  let seed = 11; const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = pile.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [pile[i], pile[j]] = [pile[j], pile[i]]; }
+  const wide = cols, pileRows = Math.ceil(pile.length / wide), total = rows + gap + pileRows;
+  pile.forEach((p, i) => {
+    const row = Math.floor(i / wide), n = Math.min(wide, pile.length - row * wide);
+    p.pileX = i % wide + (cols - n) / 2; p.pileY = rows + gap + row;
   });
 
-  const start = 'Try it: tap a magnet to pull its colour.';
-  let left;
-  const reset = () => {
-    cells.forEach(p => { p.el.style.setProperty('--n', 0); move(p.el, p.px, p.py); });
-    magnets.querySelectorAll('button').forEach(b => { b.disabled = false; });
-    left = Object.keys(colours).length; note.textContent = start;
-  };
-  for (const [c, [hex, name]] of Object.entries(colours)) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.style.setProperty('--k', hex); b.setAttribute('aria-label', `Send the ${name} magnet`);
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="6" aria-hidden="true"><path d="M6 6v6a6 6 0 0 0 12 0V6" stroke="currentColor"/><path d="M6 2v4M18 2v4" stroke="#A79FBB"/></svg>';
-    b.addEventListener('click', () => {
-      b.disabled = true;
-      cells.filter(p => p.c === c).forEach((p, i) => { p.el.style.setProperty('--n', i); move(p.el, p.x, p.y); });
-      if (--left) return;
-      note.textContent = 'Picture complete! ';
-      const again = document.createElement('button');
-      again.type = 'button'; again.textContent = 'Play again';
-      again.addEventListener('click', () => { reset(); magnets.querySelector('button').focus(); });
-      note.append(again);
+  let unit = 1;
+  const ease = t => 1 - (1 - t) ** 3;
+  function draw() {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = '#3A325A';
+    for (const p of cells) if (p.t < 1) { g.beginPath(); g.arc((p.x + .5) * unit, (p.y + .5) * unit, unit * .12, 0, 7); g.fill(); }
+    // Pixels in flight go on top.
+    for (const flying of [false, true]) for (const p of cells) {
+      if ((p.t > 0 && p.t < 1) !== flying) continue;
+      const k = ease(p.t), px = (p.fromX + (p.x - p.fromX) * k) * unit, py = (p.fromY + (p.y - p.fromY) * k) * unit, s = unit * .94;
+      g.fillStyle = palette[p.c]; g.beginPath(); g.roundRect(px, py, s, s, unit * .2); g.fill();
+      g.fillStyle = 'rgb(30 15 60 / .2)'; g.beginPath(); g.roundRect(px, py + s * .8, s, s * .2, [0, 0, unit * .2, unit * .2]); g.fill();
+      g.fillStyle = 'rgb(255 255 255 / .28)'; g.beginPath(); g.roundRect(px + s * .1, py + s * .05, s * .8, s * .13, unit * .07); g.fill();
+    }
+  }
+  function fit() {
+    const w = canvas.clientWidth; if (!w) return;
+    canvas.width = Math.round(w * Math.min(devicePixelRatio || 1, 2)); unit = canvas.width / cols;
+    canvas.height = Math.ceil(unit * total); draw();
+  }
+
+  let running = false;
+  function animate() {
+    if (running) return; running = true;
+    requestAnimationFrame(function step(now) {
+      let busy = false;
+      for (const p of cells) if (p.start !== undefined) {
+        p.t = Math.min(1, Math.max(0, (now - p.start) / 550));
+        if (p.t < 1) busy = true; else delete p.start;
+      }
+      draw();
+      if (busy) requestAnimationFrame(step); else running = false;
     });
+  }
+
+  let left;
+  function reset() {
+    pile.forEach(p => { p.fromX = p.pileX; p.fromY = p.pileY; p.t = 0; delete p.start; });
+    magnets.querySelectorAll('button').forEach(b => { b.disabled = false; });
+    left = Object.keys(loose).length; note.textContent = 'Tap a magnet to pull its colour.'; draw();
+  }
+  function send(c, b) {
+    b.disabled = true;
+    const mine = pile.filter(p => p.c === c), now = performance.now();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { mine.forEach(p => { p.t = 1; }); draw(); }
+    else { mine.forEach((p, i) => { p.start = now + i * 700 / mine.length; }); animate(); }
+    if (--left) return;
+    note.textContent = 'Picture complete!';
+    const again = document.createElement('button');
+    again.type = 'button'; again.textContent = 'Play again';
+    again.addEventListener('click', () => { reset(); magnets.querySelector('button').focus(); });
+    note.append(again);
+  }
+  for (const [c, name] of Object.entries(loose)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.setProperty('--k', palette[c]); b.setAttribute('aria-label', `Send the ${name} magnet`);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="6" aria-hidden="true"><path d="M6 6v6a6 6 0 0 0 12 0V6" stroke="currentColor"/><path d="M6 2v4M18 2v4" stroke="#CFC6E4"/></svg>';
+    b.addEventListener('click', () => send(c, b));
     magnets.append(b);
   }
-  reset(); toy.hidden = false;
+  toy.hidden = false; reset(); fit(); new ResizeObserver(fit).observe(canvas);
 })();
 </script>
 </body>
