@@ -1,54 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<title>Golario Support</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Help for Golario, a retro football game for iPhone.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golario support</title>
+<meta name="description" content="See Golario, a retro football game for iPhone, and find help with the Full Version, online matches and saved progress.">
+<meta name="theme-color" content="#0F4526">
+<link rel="icon" type="image/png" href="golario-support-assets/favicon.png">
 <style>
-  :root { --ink:#1C2140; --accent:#3F55C9; --line:#DADDEB; --bg:#FAFAFD; --soft:#EEF0F8; --muted:#5E6380; }
-  body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem;
-         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         color: var(--ink); background: var(--bg); }
-  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .4rem; }
-  h2 { font-size: 1.2rem; margin: 2.4rem 0 .7rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
-  .updated { color: var(--muted); margin: 0 0 2rem; font-size: .92rem; }
-  .summary, .box { background: var(--soft); padding: .9rem 1.1rem; border-radius: 6px; margin: 1.5rem 0; }
-  .table-wrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
-  th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
-  th { background: var(--soft); }
-  a { color: var(--accent); }
-  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#E6E8F5; --accent:#9DAEFF; --line:#353B5E; --bg:#1A1F38; --soft:#242A4A; --muted:#AEB3CF; }
-  }
+:root { color-scheme: light; --deep:#0F4526; --pitch:#1C7A3B; --ink:#12291B; --muted:#4A6353; --line:#C9DBCB; --yellow:#FFCD14; --cream:#FBF0CD; --blue:#1F4FD0; --orange:#FF9119; --red:#D92B2B;
+  --head: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.0625rem/1.6 system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, figure, ul { margin: 0; }
+h1, h2, h3, summary, .name, .boards button, .shots figcaption { font-family: var(--head); }
+h2 { font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.05; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+h3 { font-size: 1.35rem; font-weight: 700; }
+a { color: inherit; text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(66rem, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--yellow); }
+.skip:focus { top: 1rem; z-index: 2; }
+.top { background: var(--deep); color: #fff; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.6rem; padding-block: .7rem; }
+.name { display: flex; align-items: center; gap: .7rem; margin-right: auto; font-size: 1.6rem; font-weight: 800; text-decoration: none; }
+.name img { width: 2.6rem; border-radius: .55rem; }
+.top nav { display: flex; gap: 1.4rem; }
+.top nav a { padding-block: .6rem; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.top :focus-visible { outline-color: var(--yellow); }
+.match { background: var(--deep); }
+.match img { width: 100%; height: min(76vh, 46vw); min-height: 17rem; object-fit: cover; object-position: 50% 30%; }
+.boards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding-block: 4px; background: var(--deep); }
+.boards button { min-height: 3.6rem; padding: .5rem .8rem; border: 0; border-radius: 0; font-size: clamp(1.05rem, 2.3vw, 1.45rem); font-weight: 700; line-height: 1.1; color: var(--ink); cursor: pointer; }
+.boards button:nth-child(1) { background: var(--yellow); }
+.boards button:nth-child(2) { background: var(--orange); }
+.boards button:nth-child(3) { background: var(--cream); }
+.boards button:nth-child(4) { background: var(--blue); color: #fff; }
+.boards button[aria-pressed="true"] { box-shadow: inset 0 -.45rem 0 var(--ink); }
+.boards button:nth-child(4)[aria-pressed="true"] { box-shadow: inset 0 -.45rem 0 #fff; }
+.boards button:focus-visible { outline-color: #fff; outline-offset: -6px; }
+.boards button:nth-child(-n+3):focus-visible { outline-color: var(--ink); }
+.intro { display: grid; grid-template-columns: 17rem 1fr; gap: 1.5rem 3.5rem; align-items: center; padding-block: 4.5rem; }
+.intro h1 img { width: 100%; }
+.intro .logo { padding: 1.4rem; background: var(--deep); border-radius: .8rem; }
+.intro p + p { margin-top: 1rem; }
+.intro p { max-width: 36rem; font-size: 1.15rem; }
+.intro .soon { font-size: 1rem; color: var(--muted); }
+.shots { padding-block: 4.5rem 5rem; color: #fff; background: repeating-linear-gradient(90deg, #1C7A3B 0 8.333vw, #187034 8.333vw 16.667vw); }
+.shots ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem 2rem; margin-top: 2.2rem; padding: 0; list-style: none; }
+.shots img { border: 3px solid var(--cream); border-radius: .7rem; }
+.shots figcaption { margin-top: .7rem; font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.price { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3.5rem; padding-block: 4.5rem 0; }
+.price h2 { grid-column: 1 / -1; }
+.price p { margin-top: .5rem; }
+.help { padding-block: 4.5rem 5rem; }
+.group { max-width: 46rem; }
+.group { margin-top: 2.2rem; }
+.group h3 { margin-bottom: .4rem; color: var(--pitch); }
+details { border-top: 2px solid var(--line); }
+details:last-child { border-bottom: 2px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .95rem 0; font-size: 1.25rem; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border: solid var(--red); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s; }
+details[open] summary::after { transform: rotate(225deg); }
+details p { padding-bottom: 1.1rem; }
+.contact { padding-block: 4rem; background: var(--yellow); }
+.contact p { margin-top: .8rem; }
+.contact .mail { font: 800 clamp(1.6rem, 6vw, 2.6rem)/1.1 var(--head); overflow-wrap: anywhere; }
+footer { padding-block: 2rem 3rem; background: var(--deep); color: #fff; font-size: .95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; }
+footer p { margin-right: auto; }
+footer :focus-visible { outline-color: var(--yellow); }
+@media (max-width: 46rem) {
+  .boards { grid-template-columns: 1fr 1fr; }
+  .intro, .shots ul, .price { grid-template-columns: 1fr; }
+  .intro { padding-block: 2.8rem 3.2rem; } .intro .logo { max-width: 15rem; }
+  .shots { padding-block: 3.2rem; background: repeating-linear-gradient(90deg, #1C7A3B 0 25vw, #187034 25vw 50vw); }
+  .price { padding-top: 3.2rem; } .help { padding-block: 3.2rem; }
+  .top nav { order: 3; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<h1>Golario Support</h1>
-<p class="updated">Retro football for iPhone, published by TuranliApp</p>
-
-<p class="summary">Write to <a href="mailto:TuranliApp@gmail.com?subject=Golario%20support">TuranliApp@gmail.com</a>. Tell us your iPhone model and iOS version, and what you were doing when the problem happened. A screenshot helps.</p>
-
-<h2>I bought the Full Version, but it is locked</h2>
-<p>Open Full Version in the main menu and tap Restore. Use the same Apple Account that you bought it with. If you own it already, you are not charged again.</p>
-
-<h2>I would like a refund</h2>
-<p>Apple handles refunds. Request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
-
-<h2>Online does not find an opponent</h2>
-<p>Check that you are signed in to Game Center in your device's Settings, that you have a stable internet connection, and that Screen Time allows multiplayer games. If nobody is searching at the moment, invite a friend with Friend Match.</p>
-
-<h2>What happens if I leave an online match?</h2>
-<p>Leaving counts as a 3-0 defeat. If the app is in the background or your connection is lost, you have about 10 seconds to come back.</p>
-
-<h2>Can I get my career back on a new iPhone?</h2>
-<p>Yes, if you restore the new iPhone from a backup of the old one. Progress is saved only on your device, so it is lost if you delete the app without a backup.</p>
-
-<h2>How do I change the language?</h2>
-<p>Tap the language button at the top of the main menu.</p>
-
-<footer><a href="https://ilgiso91.github.io/turanli-privacy/golario.html">Privacy Policy</a> · <a href="https://ilgiso91.github.io/turanli-terms/golario.html">Terms of Use</a></footer>
+<a class="skip" href="#help">Skip to help</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#top" id="top"><img src="golario-support-assets/icon.webp" alt="" width="256" height="256">Golario</a>
+  <nav><a href="#screens">Screenshots</a><a href="#help">Help</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="match" aria-label="Choose a pitch">
+  <img id="pitch" src="golario-support-assets/grass.webp" srcset="golario-support-assets/grass-small.webp 1000w, golario-support-assets/grass.webp 2000w" sizes="100vw" width="2000" height="921" alt="A match on a grass pitch, seen from above">
+  <div class="boards" role="group" aria-label="Pitch"><button type="button" data-pitch="grass" aria-pressed="true" data-alt="A match on a grass pitch, seen from above">Grass</button><button type="button" data-pitch="mud" aria-pressed="false" data-alt="A match on a muddy pitch in the rain">Mud and rain</button><button type="button" data-pitch="snow" aria-pressed="false" data-alt="A match on a snow-covered pitch with orange lines">Snow</button><button type="button" data-pitch="classic" aria-pressed="false" data-alt="The same match drawn with bigger, simpler pixels">Classic pixels</button></div>
+</section>
+<section class="wrap intro">
+  <div class="logo"><h1><img src="golario-support-assets/logo.webp" alt="Retro Golario" width="596" height="306"></h1></div>
+  <div>
+    <p>Golario is a quick football game with one stick and two buttons. Play a single match, win a league or a cup, or take one player from a small club to the national team.</p>
+    <p class="soon">Coming to the App Store for iPhone.</p>
+  </div>
+</section>
+<section class="shots" id="screens"><div class="wrap">
+  <h2>From kick-off to the trophy</h2>
+  <ul>
+    <li><figure><img src="golario-support-assets/goal.webp" width="1200" height="552" loading="lazy" alt="Goal screen showing Sunmesa 2, Ironlake 1"><figcaption>Score late and hear the crowd</figcaption></figure></li>
+    <li><figure><img src="golario-support-assets/var.webp" width="1200" height="552" loading="lazy" alt="Referee signalling for a VAR review beside a monitor"><figcaption>Turn VAR on, or live with the referee's mistakes</figcaption></figure></li>
+    <li><figure><img src="golario-support-assets/career.webp" width="1200" height="552" loading="lazy" alt="Career page with a striker's skills and the next match"><figcaption>Build your own player over 15 seasons</figcaption></figure></li>
+    <li><figure><img src="golario-support-assets/league.webp" width="1200" height="552" loading="lazy" alt="League table with 18 clubs"><figcaption>Climb the table in 18 leagues</figcaption></figure></li>
+    <li><figure><img src="golario-support-assets/setup.webp" width="1200" height="552" loading="lazy" alt="Match setup with look, pitch and weather choices"><figcaption>Pick the look, the pitch and the weather</figcaption></figure></li>
+    <li><figure><img src="golario-support-assets/trophy.webp" width="1200" height="552" loading="lazy" alt="A team lifting the Ocean Cup under confetti"><figcaption>Lift one of six cups</figcaption></figure></li>
+  </ul>
+</div></section>
+<section class="wrap price">
+  <h2>What is free, and what you can buy</h2>
+  <div><h3>Free</h3><p>Quick Match, online play, one league, one cup and the first career season.</p></div>
+  <div><h3>Full Version</h3><p>Every league, every cup and the whole career, bought once. There are no ads, coins or subscriptions.</p></div>
+</section>
+<section class="wrap help" id="help">
+  <h2>Help</h2>
+  <div class="group"><h3>Full Version</h3>
+    <details><summary>I bought the Full Version, but it is locked</summary><p>Check that your iPhone is online. Open Full Version in the main menu and tap Restore. Use the same Apple Account that you bought it with. If you own it already, you are not charged again.</p></details>
+    <details><summary>How do I get a refund?</summary><p>Apple handles payments and refunds. Request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></details>
+  </div>
+  <div class="group"><h3>Online matches</h3>
+    <details><summary>Online does not find an opponent</summary><p>Check that you are signed in to Game Center in your iPhone's Settings, that your internet connection is stable, and that Screen Time allows multiplayer games. If nobody is searching at the moment, invite a friend with Friend Match.</p></details>
+    <details><summary>What happens if I leave a match?</summary><p>Leaving counts as a 3-0 defeat. If the app goes to the background or your connection drops, you have about 10 seconds to come back.</p></details>
+    <details><summary>Can other players write to me?</summary><p>No. There is no chat. During a match, players can only send six ready-made phrases.</p></details>
+  </div>
+  <div class="group"><h3>Playing and progress</h3>
+    <details><summary>Can I play without the internet?</summary><p>Yes. Quick Match, leagues, cups and the career all work offline. Online matches and buying or restoring the Full Version need a connection.</p></details>
+    <details><summary>Can I move my career to a new iPhone?</summary><p>Yes, if you restore the new iPhone from a backup of the old one. Progress is saved only on your device, so it is lost if you delete the app without a backup.</p></details>
+    <details><summary>The match is too hard, too easy or too short</summary><p>Open Settings in the main menu. You can change the difficulty and the length of each half there, and turn offside and VAR on or off.</p></details>
+    <details><summary>How do I change the language?</summary><p>Tap the language button at the top of the main menu. Golario comes in 35 languages.</p></details>
+    <details><summary>Are the clubs and players real?</summary><p>No. Every club, player and competition is made up.</p></details>
+  </div>
+</section>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Still stuck?</h2>
+  <p class="mail"><a href="mailto:TuranliApp@gmail.com?subject=Golario%20support">TuranliApp@gmail.com</a></p>
+  <p>Tell us your iPhone model, your iOS version and what you were doing when the problem happened. A screenshot helps.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p>TuranliApp</p><a href="https://ilgiso91.github.io/turanli-privacy/golario.html">Privacy policy</a><a href="https://ilgiso91.github.io/turanli-terms/golario.html">Terms of use</a></div></footer>
+<script>
+const pitch = document.getElementById("pitch"), boards = document.querySelectorAll("[data-pitch]"), at = "golario-support-assets/";
+boards.forEach(b => b.onclick = () => {
+  boards.forEach(o => o.setAttribute("aria-pressed", o === b));
+  const n = at + b.dataset.pitch;
+  pitch.srcset = n + "-small.webp 1000w, " + n + ".webp 2000w"; pitch.src = n + ".webp"; pitch.alt = b.dataset.alt;
+});
+</script>
 </body>
 </html>
