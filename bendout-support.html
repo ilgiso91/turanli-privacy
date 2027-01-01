@@ -131,7 +131,9 @@
     .gallery-controls button:hover { background: var(--matte); }
     .gallery-controls button:active { transform: scale(.96); }
     .gallery-controls button:disabled { opacity: .28; cursor: default; }
-    .hero-note { display: flex; gap: .6rem; margin-top: 1.5rem; color: var(--muted); font-size: .75rem; }
+    .hero-note a { text-underline-offset: .2em; }
+    .hero-note a:hover { color: var(--ink); }
+    .hero-note { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; color: var(--muted); font-size: .75rem; }
     .hero-note span + span::before { content: "/"; margin-right: .6rem; opacity: .5; }
 
     .quick {
@@ -283,7 +285,7 @@
         <h1>Bendout<br>Support.</h1>
         <p>Help with puzzles, progress, purchases and ads. Find an answer below or get in touch with us.</p>
         <div class="actions"><a class="btn" href="#help">Find an answer <span aria-hidden="true">→</span></a><a class="btn alt" href="mailto:TuranliApp@gmail.com?subject=Bendout%20Support">Email support</a></div>
-        <div class="hero-note"><span>iPhone + Android</span><span>Version 1.0.6</span></div>
+        <div class="hero-note"><span>iPhone + Android</span><span>Version 1.0.6</span><span><a href="https://play.google.com/store/apps/details?id=com.ismailturanli.bendout" rel="noopener">Get it on Google Play</a></span></div>
       </div>
       <figure class="showcase" aria-label="Bendout screenshot gallery">
         <div class="showcase-head"><span>Inside Bendout</span><span>iPhone screenshots</span></div>
