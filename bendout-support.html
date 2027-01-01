@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Official support for Bendout: Arrow Puzzle on iPhone and iPhone Duo. Find help with gameplay, progress, purchases, ads and iCloud backup.">
+  <meta name="description" content="Official support for Bendout, the arrow puzzle for iPhone and Android. Find help with gameplay, progress, purchases, the Legend Pass, ads and backup.">
   <meta name="theme-color" content="#090d1b">
   <title>Bendout Support</title>
   <link rel="icon" type="image/png" href="bendout-support-assets/favicon.png">
@@ -177,6 +177,8 @@
     summary::after { content: "+"; position: absolute; top: 1.12rem; right: .2rem; color: var(--accent); font-size: 1.55rem; font-weight: 400; transition: transform .18s ease; }
     details[open] summary::after { transform: rotate(45deg); }
     details p { max-width: 41rem; margin: -.2rem 3rem 1.5rem 0; color: var(--muted); }
+    details p + p { margin-top: -.7rem; }
+    details p strong { color: var(--ink); font-weight: 650; }
     details a { color: var(--ink); text-underline-offset: .2em; }
 
     .contact { padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -281,16 +283,16 @@
         <h1>Bendout<br>Support.</h1>
         <p>Help with puzzles, progress, purchases and ads. Find an answer below or get in touch with us.</p>
         <div class="actions"><a class="btn" href="#help">Find an answer <span aria-hidden="true">→</span></a><a class="btn alt" href="mailto:TuranliApp@gmail.com?subject=Bendout%20Support">Email support</a></div>
-        <div class="hero-note"><span>iPhone + iPhone Duo</span><span>Version 1.0</span></div>
+        <div class="hero-note"><span>iPhone + Android</span><span>Version 1.0.6</span></div>
       </div>
       <figure class="showcase" aria-label="Bendout screenshot gallery">
-        <div class="showcase-head"><span>Inside Bendout</span><span>English artwork</span></div>
+        <div class="showcase-head"><span>Inside Bendout</span><span>iPhone screenshots</span></div>
         <div class="showcase-stage">
           <div class="showcase-poster"><img id="gallery-primary" src="bendout-support-assets/01-tap-slide-escape.webp" width="720" height="1565" fetchpriority="high" alt="Bendout App Store screenshot: Tap, Slide, Escape"></div>
           <div class="showcase-poster secondary"><img id="gallery-secondary" src="bendout-support-assets/02-every-level-a-picture.webp" width="720" height="1565" alt="Bendout App Store screenshot: Every Level a Picture"></div>
         </div>
         <figcaption class="showcase-foot">
-          <div class="showcase-caption" aria-live="polite"><strong id="gallery-caption">Tap, slide, escape</strong><span id="gallery-count">Screenshots 01 + 02 / 08</span></div>
+          <div class="showcase-caption" aria-live="polite"><strong id="gallery-caption">Tap, slide, escape</strong><span id="gallery-count">Screenshots 01 + 02 / 06</span></div>
           <div class="gallery-controls"><button id="gallery-prev" type="button" aria-label="Previous App Store screenshots" disabled>←</button><button id="gallery-next" type="button" aria-label="Next App Store screenshots">→</button></div>
         </figcaption>
       </figure>
@@ -299,8 +301,8 @@
     <nav class="wrap quick" aria-label="Quick support links">
       <a href="#arrow"><span>Gameplay</span><strong>Arrow will not move</strong><b aria-hidden="true">→</b></a>
       <a href="#stars"><span>Scoring</span><strong>Lost a star or life</strong><b aria-hidden="true">→</b></a>
-      <a href="#purchases"><span>Purchases</span><strong>Restore No Ads</strong><b aria-hidden="true">→</b></a>
-      <a href="#backup"><span>Progress</span><strong>Move to a new iPhone</strong><b aria-hidden="true">→</b></a>
+      <a href="#purchases"><span>Purchases</span><strong>Restore purchases</strong><b aria-hidden="true">→</b></a>
+      <a href="#backup"><span>Progress</span><strong>Move to a new phone</strong><b aria-hidden="true">→</b></a>
     </nav>
 
     <section class="wrap" id="help">
@@ -308,16 +310,17 @@
         <div class="section-intro"><h2>A little help with the game.</h2><p>Only the arrow you tap moves. The route from its head to the edge must be clear.</p></div>
         <div class="rows">
           <article class="row" id="arrow"><span class="row-num">01</span><div><h3>An arrow is blocked</h3><p>Remove every arrow standing between its head and the board edge. If the arrows ahead are already leaving, your correctly ordered tap waits rather than counting as a mistake.</p></div></article>
-          <article class="row" id="stars"><span class="row-num">02</span><div><h3>Warnings, stars and lives</h3><p>The first blocked tap is free, and large boards give extra warnings. Later blocked taps cost stars. Losing all three stars loses the level and costs one of your five lives. One life returns every 30 minutes.</p></div></article>
+          <article class="row" id="stars"><span class="row-num">02</span><div><h3>Warnings, stars and lives</h3><p>Every level forgives at least two blocked taps, and large boards forgive more. Later blocked taps cost stars. Losing all three stars loses the level and costs one of your five lives. One life returns every 30 minutes.</p></div></article>
           <article class="row"><span class="row-num">03</span><div><h3>Hint, Shield and Smash</h3><p>Hint shows an arrow that can leave now. Shield protects one star from the next mistake. Smash removes one chosen arrow even when it is blocked.</p></div></article>
           <article class="row"><span class="row-num">04</span><div><h3>Zoom on larger boards</h3><p>Pinch where you want to zoom. Use the zoom out control above the board to return to the whole picture.</p></div></article>
+          <article class="row" id="legend"><span class="row-num">05</span><div><h3>Legend mode and Full Pattern</h3><p>Legend mode opens once you have cleared level 100. Its pictures are played in panels, with three hearts instead of stars. Full Pattern shows each picture whole on one board and is open to everyone from the Home screen.</p></div></article>
         </div>
       </div>
 
       <div class="numbers" aria-label="Bendout game facts">
-        <div class="number"><strong>1,000</strong><span>puzzle levels</span></div>
+        <div class="number"><strong>6,000</strong><span>puzzle levels</span></div>
         <div class="number"><strong>3</strong><span>stars per level</span></div>
-        <div class="number"><strong>8</strong><span>ranks to earn</span></div>
+        <div class="number"><strong>11</strong><span>ranks to earn</span></div>
         <div class="number"><strong>27</strong><span>supported languages</span></div>
       </div>
 
@@ -326,25 +329,27 @@
     <section class="wrap faq-wrap" id="faq">
       <div class="faq-title"><h2>Progress, purchases and ads.</h2><p>Answers to common questions about your game, your purchases and how Bendout works.</p></div>
       <div class="faq-list">
-        <details id="backup"><summary>How do I move progress to a new iPhone or iPhone Duo?</summary><p>Use the same Apple Account with iCloud turned on, then install and open Bendout on the new iPhone or iPhone Duo. A fresh install can restore cleared levels, stars, best times, gold, lives and boosters from your Bendout iCloud backup. TuranliApp cannot recreate progress when no iCloud backup exists.</p></details>
-        <details id="purchases"><summary>What does Restore purchases bring back?</summary><p>Open Bendout Settings and tap Restore purchases. This restores the No Ads entitlement, including No Ads from the Starter Pack. Gold, lives and boosters are consumable items and are not restored from Apple purchase history. They can return through your Bendout iCloud backup.</p></details>
-        <details><summary>What should I do if a purchase is missing?</summary><p>Close and reopen Bendout with an internet connection. If it is still missing, email us with the product name and Apple receipt. Do not send payment card information.</p></details>
+        <details id="backup"><summary>How do I move my progress to a new phone?</summary><p><strong>iPhone:</strong> use the same Apple Account with iCloud turned on, then install and open Bendout on the new iPhone.</p><p><strong>Android:</strong> turn on backup in your phone’s Google settings, and let the old phone finish a backup. On the new phone, sign in with the same Google Account and restore from that backup during setup, then open Bendout. Bendout needs Android 8.0 or newer.</p><p>Cleared levels, stars, best times, gold, lives and boosters come back from the backup. TuranliApp cannot see your backup, and cannot recreate progress when none exists.</p></details>
+        <details><summary>Can I move progress between iPhone and Android?</summary><p>No. An iPhone backs up to iCloud and an Android phone to your Google Account, and neither can read the other’s backup. Purchases also stay with the store where you bought them.</p></details>
+        <details id="purchases"><summary>What does Restore purchases bring back?</summary><p>Open Bendout Settings and tap Restore purchases while signed in to the Apple Account or Google Account that made the purchase. This restores No Ads, including No Ads from the Starter Pack, and an active Legend Pass.</p><p>Gold, lives and boosters are consumable items and are not restored from the store’s purchase history. They can return only through your iCloud or Google backup.</p></details>
+        <details><summary>What should I do if a purchase is missing?</summary><p>Close and reopen Bendout with an internet connection, then try Restore purchases. If it is still missing, email us with the product name and your Apple receipt or Google Play order number (it starts with GPA). Do not send payment card information.</p></details>
+        <details id="legend-pass"><summary>What is the Legend Pass, and how do I cancel it?</summary><p>The Legend Pass is an optional monthly subscription for Legend mode. It gives free continues and free undos in Legend levels and the Royal arrow style. It renews every month until you cancel, and after you cancel you keep it until the end of the period you paid for. Deleting the app does not cancel the subscription.</p><p><strong>iPhone:</strong> cancel in <a href="https://apps.apple.com/account/subscriptions" rel="noopener">your Apple subscriptions</a>.</p><p><strong>Android:</strong> cancel in <a href="https://play.google.com/store/account/subscriptions" rel="noopener">your Google Play subscriptions</a>.</p></details>
+        <details id="refund"><summary>How do I request a refund?</summary><p><strong>iPhone:</strong> Apple handles payments and refunds. Visit <a href="https://reportaproblem.apple.com/" rel="noopener">reportaproblem.apple.com</a> and sign in with the Apple Account used for the purchase.</p><p><strong>Android:</strong> Google Play handles payments and refunds. Follow <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play’s refund steps</a> with the Google Account used for the purchase.</p></details>
         <details><summary>When can automatic ads appear?</summary><p>Automatic full screen ad breaks do not appear before level 10. They appear only after a win, never after a loss, at most after every third win and at least three minutes apart. Rewarded videos play only when you choose a reward.</p></details>
         <details><summary>What does No Ads remove?</summary><p>No Ads removes automatic ad breaks between levels. Optional rewarded videos remain available when you choose to watch one for a reward.</p></details>
-        <details><summary>Can I play offline?</summary><p>Yes. Puzzles and locally saved progress work offline. Internet access is needed for purchases, purchase restore, rewarded videos and iCloud backup updates.</p></details>
-        <details><summary>How do I request a refund?</summary><p>Apple handles Bendout payments and refunds. Visit <a href="https://reportaproblem.apple.com/" rel="noopener">reportaproblem.apple.com</a> and sign in with the Apple Account used for the purchase.</p></details>
+        <details><summary>Can I play offline?</summary><p>Yes. Puzzles and locally saved progress work offline. Internet access is needed for purchases, purchase restore, rewarded videos and backup.</p></details>
       </div>
     </section>
 
     <section class="contact" id="contact">
       <div class="wrap contact-inner">
-        <div class="contact-copy"><h2>Tell us where you got stuck.</h2><p>Include your iPhone model, iOS version, Bendout version and build, the level number and a short description of what happened.</p></div>
+        <div class="contact-copy"><h2>Tell us where you got stuck.</h2><p>Include your phone model, its iOS or Android version, the Bendout version and build (at the bottom of Settings), the level number and a short description of what happened.</p></div>
         <div class="contact-action"><a class="btn" href="mailto:TuranliApp@gmail.com?subject=Bendout%20Support">Email Bendout support <span aria-hidden="true">→</span></a><p>TuranliApp@gmail.com<br>We normally reply within a few days.</p></div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap foot"><span>© 2026 TuranliApp. Last verified November 3, 2026.</span><nav aria-label="Legal links"><a href="https://ilgiso91.github.io/turanli-privacy/bendout.html">Privacy Policy</a><a href="https://ilgiso91.github.io/turanli-terms/bendout.html">Terms of Use</a><a href="#top">Back to top</a></nav></div></footer>
+  <footer><div class="wrap foot"><span>© 2026–2027 TuranliApp. Last verified January 1, 2027.</span><nav aria-label="Legal links"><a href="https://ilgiso91.github.io/turanli-privacy/bendout.html">Privacy Policy</a><a href="https://ilgiso91.github.io/turanli-terms/bendout.html">Terms of Use</a><a href="#top">Back to top</a></nav></div></footer>
 
   <script>
     const root = document.documentElement;
@@ -362,9 +367,7 @@
       ["03-learn-in-one-tap", "Learn in one tap"],
       ["04-find-the-order", "Find the order"],
       ["05-fair-ads", "Fair ads"],
-      ["06-1000-levels", "1,000 levels"],
-      ["07-collect-pictures", "Collect pictures"],
-      ["08-climb-ranks", "Climb the ranks"]
+      ["07-collect-pictures", "Collect pictures"]
     ];
     const primary = document.getElementById("gallery-primary");
     const secondary = document.getElementById("gallery-secondary");
@@ -373,6 +376,7 @@
     const count = document.getElementById("gallery-count");
     const caption = document.getElementById("gallery-caption");
     const compact = matchMedia("(max-width: 479px), (min-width: 768px) and (max-width: 1023px)");
+    const total = String(screenshots.length).padStart(2, "0");
     let index = 0;
 
     function renderGallery() {
@@ -385,7 +389,7 @@
       });
       const first = String(index + 1).padStart(2, "0");
       const last = String(index + shown).padStart(2, "0");
-      count.textContent = shown === 1 ? "Screenshot " + first + " / 08" : "Screenshots " + first + " + " + last + " / 08";
+      count.textContent = shown === 1 ? "Screenshot " + first + " / " + total : "Screenshots " + first + " + " + last + " / " + total;
       caption.textContent = screenshots[index][1];
       previous.disabled = index === 0;
       next.disabled = index >= screenshots.length - shown;
